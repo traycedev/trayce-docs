@@ -1,34 +1,35 @@
 ---
 title: "Collect"
 icon: "inbox"
-description: "Demander des pièces, déjà vérifiées à leur arrivée."
+description: "Demander des pièces, qui arrivent avec leur vérification."
 ---
 
-Avec Collect, vous demandez des pièces à une personne : pièce d'identité, bulletins de salaire, justificatif de domicile.
+Avec Collect, vous demandez des pièces à une personne connectée à votre organisation (voir [Connect](/fr/concepts/connect)) : pièce d'identité, bulletins de salaire, justificatif de domicile.
 
 ## Comment ça marche
 
 1. Vous créez une demande : les pièces voulues, un message, un délai.
-2. La personne répond depuis son application Trayce, ou par un lien si elle n'a pas encore Trayce.
-3. Les pièces arrivent dans votre espace, **chacune avec sa vérification**.
+2. La personne choisit ses documents dans son coffre, ou en scanne ou importe un nouveau, depuis son application Trayce.
+3. Elle accepte que Trayce analyse ces documents pour vous. Sans cet accord, rien n'est envoyé.
+4. Les pièces arrivent dans votre espace, **chacune avec sa vérification**. Vous voyez à tout moment ce qui a été reçu et ce qui manque.
 
 ## Verify est inclus
 
-Chaque pièce reçue est vérifiée automatiquement, sans appel de plus :
-- elle est analysée (**N1**) ;
-- si elle a été émise dans Trayce, sa signature est contrôlée (**N2**) ;
-- vous pouvez demander la confirmation à la source (**N3**) pour les pièces qui comptent.
+Chaque pièce reçue arrive avec son niveau, sans appel de plus :
+- une pièce certifiée (**N2**) arrive avec son attestation : qui l'a certifiée, et quand ;
+- une pièce non certifiée (**N0**) est analysée pour votre demande, et le résultat vous est remis.
 
-Voir les [niveaux de vérification](/fr/concepts/verify).
+Voir les [niveaux et l'analyse](/fr/concepts/verify).
 
 ## Ce qui est garanti
 
 - La personne choisit ce qu'elle envoie et voit à qui.
-- Les pièces sont chiffrées pour votre organisation : Trayce ne peut pas les lire.
+- Les pièces sont chiffrées pour votre organisation.
+- Trayce analyse les pièces non certifiées le temps de produire le résultat, puis les efface. Le résultat n'est remis qu'à votre organisation.
 
 ## Exemple : un dossier de location
 
-Une agence immobilière demande à Aïssatou Ba, candidate à une location, les pièces de son dossier.
+Une agence immobilière, connectée à Aïssatou Ba, candidate à une location, lui demande les pièces de son dossier.
 
 1. L'agence crée la demande avec [Demander des pièces](/fr/api-reference/collect/create) :
 
@@ -46,9 +47,9 @@ Une agence immobilière demande à Aïssatou Ba, candidate à une location, les 
 ```
 
 2. Aïssatou répond depuis son application en quelques gestes : ses pièces y sont déjà.
-3. L'agence reçoit l'événement `collect.submitted`, puis lit les [pièces reçues](/fr/api-reference/collect/documents) : les bulletins émis par l'employeur dans Trayce arrivent au niveau **N2**, le justificatif de domicile au niveau **N1**.
-4. Pour les bulletins, l'agence demande la [confirmation à la source](/fr/api-reference/verify/confirm) : l'employeur confirme, et ils passent au niveau **N3**.
+3. L'agence reçoit l'événement `collect.submitted`, puis lit les [pièces reçues](/fr/api-reference/collect/documents) : les bulletins déposés par l'employeur arrivent certifiés (**N2**), le justificatif de domicile arrive avec le résultat de son analyse (**N0**).
+4. L'agence décide sur le dossier complet.
 
 ## Dans l'API
 
-[Suivre une demande](/fr/api-reference/collect/get) est disponible pour les pilotes. La création d'une demande et la lecture des pièces sont prévues : les pilotes peuvent déjà faire ce parcours depuis leur espace Trayce Business.
+Les routes de Collect sont prévues : [demander des pièces](/fr/api-reference/collect/create), [suivre une demande](/fr/api-reference/collect/get), [lire les pièces reçues](/fr/api-reference/collect/documents).

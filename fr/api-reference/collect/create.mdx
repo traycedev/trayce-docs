@@ -6,7 +6,7 @@ tag: "Prévue"
 
 <Note>Prévue : cette route n'est pas encore ouverte. Elle est décrite pour vous aider à préparer votre intégration et peut encore évoluer.</Note>
 
-Demandez des pièces à une personne. Elle répond depuis son application Trayce, ou par le lien si elle n'a pas encore Trayce. Chaque pièce reçue est vérifiée automatiquement : vous n'avez rien à appeler en plus.
+Demandez des pièces à une personne connectée à votre organisation (voir [Connect](/fr/concepts/connect)). Elle répond depuis son application Trayce et accepte que Trayce analyse ses pièces pour vous. Chaque pièce reçue arrive avec sa vérification : vous n'avez rien à appeler en plus.
 
 ```bash
 POST https://api.trayce.africa/v1/collect
@@ -17,7 +17,7 @@ Permission requise : `collect:write`
 ## Paramètres
 
 <ParamField body="recipient_phone" type="string">
-Numéro au format international. `recipient_phone` ou `recipient_email` est requis.
+Numéro de la personne connectée, au format international. `recipient_phone` ou `recipient_email` est requis.
 </ParamField>
 
 <ParamField body="recipient_email" type="string">
@@ -71,4 +71,4 @@ curl -X POST https://api.trayce.africa/v1/collect \
 }
 ```
 
-La personne reçoit la demande dans son application, ou par le lien `url` que vous pouvez aussi lui transmettre vous-même.
+La personne reçoit la demande dans son application. Le lien `url` l'y mène directement : vous pouvez aussi le lui transmettre vous-même.

@@ -1,44 +1,51 @@
 ---
 title: "Verify"
 icon: "badge-check"
-description: "Verification levels, and verifying documents received outside Trayce."
+description: "Certified or not: what a document is worth, and its analysis when it is not certified."
 ---
 
-Verify tells what a document is worth. It is included in [Collect](/en/concepts/collect), and also works on its own for documents received outside Trayce.
+Verify tells you what a document is worth. It is included in [Collect](/en/concepts/collect), and also works on its own for documents received outside Trayce.
 
 ## Verification levels
 
-Every verified document gets a level, which tells how far the verification went.
+A document has one of these two levels.
 
-| Level | Name | What was verified |
+| Level | Name | What it means |
 |---|---|---|
-| **N1** | Analysed | Trayce analysed the document with artificial intelligence: consistency, readability, signs of tampering. |
-| **N2** | Signature verified | The document was issued in Trayce by a verified organisation. Its signature is valid and it has not been changed since. |
-| **N3** | Confirmed at source | The issuer of the document, or an official registry, confirmed it is authentic. |
+| **N0** | Not certified | The document was added by the person (scan, photo, PDF). Trayce does not vouch for its content. |
+| **N2** | Certified | The document was confirmed at source: deposited in Trayce by the organisation that issued it, or checked by Trayce with its source. |
 
-A document issued with [Send](/en/concepts/send) arrives at level **N2**. The level informs you, the decision stays yours.
+A document issued with [Send](/en/concepts/send) is certified (**N2**). It comes with its attestation: who certified it, and when. The level informs you; the decision is yours.
 
 <Note>Organisations that issue in Trayce are verified by the Trayce team before they can issue. This is what gives level N2 its value.</Note>
 
+## Analysis of documents that are not certified
+
+A document that is not certified is not left unchecked: for each request, Trayce analyses it for you (document type, signs of tampering, consistency with the other documents). Uncertain cases go to a human review.
+
+The analysis is not a level of the document:
+- it is done for your request only, with the person's consent given for each request;
+- its result is given only to your organisation;
+- Trayce deletes the documents once the result is produced, and never reuses an analysis from one organisation to another;
+- the person does not see the result. If there is a disagreement, your organisation decides.
+
+A certified document is not analysed: its attestation is enough.
+
 ## Two ways to use it
 
-- **With Collect**: every document received comes with its verification, with no extra call.
-- **On its own**: you import a document received elsewhere (email, desk, paper). Trayce analyses it (**N1**). If it was issued in Trayce, its signature is checked (**N2**).
+- **With Collect**: each document received comes with its level, and its analysis if it is not certified, with no extra call.
+- **On its own**: you import a document received elsewhere (email, counter, paper). Trayce goes as far as it can: it confirms it with its source when possible (**N2**), otherwise it analyses it.
 
-## Confirm at source
-
-For an important document, request confirmation from its issuer or an official registry (**N3**). This works for a document received through Collect as well as an imported one. The answer may take time: the `verify.completed` event lets you know.
-
-To analyse an imported document, Trayce has to read it. Documents received through Collect stay end-to-end encrypted.
+Each document checked uses one credit, at the same price whether it is analysed or confirmed at source. A document that is already certified costs nothing.
 
 ## Example: a statement received by email
 
 Banque Horizon receives by email the bank statement of a customer applying for a loan.
 
-1. The advisor imports it with [Verify a document](/en/api-reference/verify/create). The analysis finds no sign of tampering: level **N1**.
-2. The loan amount is high: the bank requests [source confirmation](/en/api-reference/verify/confirm).
-3. The issuing institution confirms the statement. The bank receives `verify.completed`, and the document moves to level **N3**.
+1. The adviser imports it with [Verify a document](/en/api-reference/verify/create).
+2. The issuing institution can be reached: Trayce confirms the statement with it. The bank receives `verify.completed`, and the document is certified (**N2**).
+3. For a proof whose source cannot be reached, the bank receives the analysis result, and decides.
 
 ## In the API
 
-Verify routes are planned: [verify a document](/en/api-reference/verify/create), [get the result](/en/api-reference/verify/get), [confirm at source](/en/api-reference/verify/confirm).
+Verify routes are planned: [verify a document](/en/api-reference/verify/create), [get the result](/en/api-reference/verify/get).

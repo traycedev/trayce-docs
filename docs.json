@@ -101,8 +101,7 @@
                 "group": "Verify",
                 "pages": [
                   "fr/api-reference/verify/create",
-                  "fr/api-reference/verify/get",
-                  "fr/api-reference/verify/confirm"
+                  "fr/api-reference/verify/get"
                 ]
               },
               {
@@ -208,8 +207,7 @@
                 "group": "Verify",
                 "pages": [
                   "en/api-reference/verify/create",
-                  "en/api-reference/verify/get",
-                  "en/api-reference/verify/confirm"
+                  "en/api-reference/verify/get"
                 ]
               },
               {

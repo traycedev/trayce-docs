@@ -20,22 +20,40 @@ Permission requise : `verify:read`
 Identifiant de la vérification.
 </ParamField>
 
-## Réponse
+## Réponse : document certifié
 
 ```json
 {
   "id": "vrf_51c0…",
   "status": "completed",
-  "level": "N3",
-  "checks": {
-    "analysis": "passed",
-    "signature": "verified",
-    "source": "confirmed"
+  "level": "N2",
+  "certification": {
+    "method": "source",
+    "by": { "name": "Banque de l'Atlantique" },
+    "at": "2026-11-23T10:02:12Z"
   },
-  "issuer": { "name": "Teranga Services" },
-  "findings": [],
-  "confirmed_at": "2026-11-25T09:40:12Z"
+  "analysis": null
 }
 ```
 
-Valeurs de `checks` : `analysis` (`passed`, `failed`, `inconclusive`), `signature` (`verified`, `invalid`, `not_applicable`), `source` (`not_requested`, `pending`, `confirmed`, `denied`, `unavailable`).
+## Réponse : document non certifié
+
+```json
+{
+  "id": "vrf_8f2d…",
+  "status": "completed",
+  "level": "N0",
+  "certification": null,
+  "analysis": {
+    "result": "passed",
+    "findings": []
+  }
+}
+```
+
+## Valeurs
+
+- `status` : `processing` ou `completed`.
+- `level` : `N0` (non certifié) ou `N2` (certifié). Voir les [niveaux](/fr/concepts/verify).
+- `certification.method` : `issuer` (déposé par son émetteur) ou `source` (confirmé par Trayce auprès de sa source).
+- `analysis.result` : `passed`, `failed` ou `inconclusive`. `findings` détaille ce qui a été relevé. `analysis` vaut `null` pour un document certifié.

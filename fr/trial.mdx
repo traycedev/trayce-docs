@@ -1,10 +1,10 @@
 ---
-title: "Mode test et essai"
+title: "Mode test et plans"
 icon: "flask-conical"
-description: "Tester sans risque, puis passer en réel."
+description: "Tester sans risque, puis passer en réel, quel que soit votre plan."
 ---
 
-<Note>Aperçu : l'API Trayce n'est pas encore ouverte et peut encore évoluer. Les organisations du programme pilote y ont accès en avant-première. [Demander une démo](https://trayce.africa).</Note>
+<Note>Aperçu : l'API Trayce est en préparation. Les routes décrites ici sont prévues et peuvent encore évoluer. À son ouverture, elle sera disponible sur tous les plans, y compris Gratuit. [Demander une démo](https://trayce.africa/demo).</Note>
 
 ## Mode test
 
@@ -12,6 +12,10 @@ Les clés `trc_test_` sont gratuites et sans limite de durée. Les appels sont v
 
 ## Passer en réel
 
-Les clés `trc_live_` agissent réellement. Elles sont disponibles une fois votre espace Trayce Business ouvert par l'équipe Trayce. Pendant le programme pilote, l'accès se fait en avant-première, avec des crédits d'essai.
+Les clés `trc_live_` agissent réellement. Elles sont disponibles sur tous les plans, y compris Gratuit.
 
-Si votre période d'essai se termine, les appels en réel sont refusés avec l'erreur `trial_expired`. Vos clés et vos réglages restent en place : [contactez-nous](/fr/support) pour continuer.
+- **Gratuits sur tous les plans** : les envois de documents et les connexions standard.
+- **Crédits** : chaque document contrôlé pour vous (reçu dans une collecte ou soumis à Verify) consomme un crédit, qu'il soit analysé ou confirmé à la source. Un document déjà certifié ne coûte rien.
+- **Plan Gratuit** : 20 documents contrôlés par mois. Le plan Pro inclut des crédits, le plan Entreprise des crédits au volume.
+
+Quand vos crédits sont épuisés, les appels qui en consomment sont refusés avec l'erreur `credits_exhausted`. Le reste continue de fonctionner. Voir les [tarifs](https://trayce.africa/tarifs).

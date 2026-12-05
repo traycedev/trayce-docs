@@ -6,7 +6,7 @@ tag: "Prévue"
 
 <Note>Prévue : cette route n'est pas encore ouverte. Elle est décrite pour vous aider à préparer votre intégration et peut encore évoluer.</Note>
 
-Vérifiez un document reçu en dehors de Trayce (par e-mail, au guichet…). Trayce l'analyse (N1). Si le document a été émis dans Trayce, sa signature est aussi contrôlée (N2).
+Vérifiez un document reçu en dehors de Trayce (par e-mail, au guichet…). Trayce le confirme auprès de sa source quand c'est possible (N2). Sinon, il l'analyse et vous remet le résultat.
 
 ```bash
 POST https://api.trayce.africa/v1/verify/documents
@@ -21,7 +21,7 @@ Le document, en PDF, JPEG ou PNG (10 Mo au maximum). Envoyé en `multipart/form-
 </ParamField>
 
 <ParamField body="doc_type" type="string">
-Type attendu, pour orienter l'analyse.
+Type attendu, pour orienter la vérification.
 </ParamField>
 
 <ParamField body="external_id" type="string">
@@ -33,16 +33,11 @@ Votre propre référence.
 ```json
 {
   "id": "vrf_3a9e…",
-  "status": "completed",
-  "level": "N1",
-  "checks": {
-    "analysis": "passed",
-    "signature": "not_applicable",
-    "source": "not_requested"
-  },
-  "findings": [],
+  "status": "processing",
   "created_at": "2026-11-23T10:00:00Z"
 }
 ```
 
-Ici, et ici seulement, Trayce lit le document : c'est nécessaire pour l'analyser. Les documents reçus par Collect restent chiffrés de bout en bout.
+La confirmation à la source peut prendre du temps. Le résultat arrive par l'événement `verify.completed`, ou avec [Résultat d'une vérification](/fr/api-reference/verify/get).
+
+Trayce lit le document le temps de produire le résultat, puis l'efface. Le résultat n'est remis qu'à votre organisation.

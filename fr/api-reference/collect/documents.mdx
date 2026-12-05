@@ -6,7 +6,7 @@ tag: "Prévue"
 
 <Note>Prévue : cette route n'est pas encore ouverte. Elle est décrite pour vous aider à préparer votre intégration et peut encore évoluer.</Note>
 
-Les pièces envoyées par la personne, chacune avec sa vérification : le niveau atteint (N1, N2 ou N3) et le détail des contrôles.
+Les pièces envoyées par la personne, chacune avec sa vérification : son niveau (N0 ou N2), l'attestation d'une pièce certifiée, ou le résultat de l'analyse d'une pièce non certifiée.
 
 ```bash
 GET https://api.trayce.africa/v1/collect/{id}/documents
@@ -32,12 +32,12 @@ Identifiant de la demande.
       "verification": {
         "id": "vrf_51c0…",
         "level": "N2",
-        "checks": {
-          "analysis": "passed",
-          "signature": "verified",
-          "source": "not_requested"
+        "certification": {
+          "method": "issuer",
+          "by": { "name": "Teranga Services" },
+          "at": "2026-10-31T08:00:00Z"
         },
-        "issuer": { "name": "Teranga Services" }
+        "analysis": null
       }
     },
     {
@@ -46,17 +46,16 @@ Identifiant de la demande.
       "received_at": "2026-11-24T18:02:41Z",
       "verification": {
         "id": "vrf_8f2d…",
-        "level": "N1",
-        "checks": {
-          "analysis": "passed",
-          "signature": "not_applicable",
-          "source": "not_requested"
-        },
-        "issuer": null
+        "level": "N0",
+        "certification": null,
+        "analysis": {
+          "result": "passed",
+          "findings": []
+        }
       }
     }
   ]
 }
 ```
 
-Le contenu des pièces est chiffré pour votre organisation : le SDK le déchiffre chez vous. Pour viser le niveau N3, demandez la [confirmation à la source](/fr/api-reference/verify/confirm) avec l'identifiant `verification.id`.
+Le contenu des pièces est chiffré pour votre organisation : le SDK le déchiffre chez vous. Le détail des valeurs est dans [Résultat d'une vérification](/fr/api-reference/verify/get).

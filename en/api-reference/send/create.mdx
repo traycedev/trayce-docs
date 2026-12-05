@@ -1,12 +1,12 @@
 ---
 title: "Send a document"
 description: "POST /v1/send"
-tag: "Available to pilots"
+tag: "Planned"
 ---
 
-<Check>Available to pilots: you can call this route with a key from your organisation.</Check>
+<Note>Planned: this route is not open yet. It is described to help you prepare your integration and may still change.</Note>
 
-Send a signed document to a person, using their phone number. The document arrives in their Trayce app, already filed. If the person does not have Trayce yet, they receive a link to claim it.
+Send a signed document to a person connected to your organisation (see [Connect](/en/concepts/connect)), using their phone number. The document arrives in their Trayce app, already filed and certified. If they have not accepted your invitation yet, it is delivered as soon as they accept.
 
 ```bash
 POST https://api.trayce.africa/v1/send
@@ -17,7 +17,7 @@ Required permission: `send:write`
 ## Parameters
 
 <ParamField body="recipient_phone" type="string" required>
-Phone number in international format, for example `+221771234567`.
+Phone number of the connected or invited person, in international format, for example `+221771234567`.
 </ParamField>
 
 <ParamField body="doc_type" type="string" required>
@@ -66,4 +66,4 @@ curl -X POST https://api.trayce.africa/v1/send \
 }
 ```
 
-With a test key, the call is validated but no document is sent or billed. Live sending through the API (with the encrypted upload) opens with the SDK: until then, pilots send from their Trayce Business workspace.
+With a test key, the call is validated but no document is sent or billed. Live sending through the API (with the encrypted upload) opens with the SDK. Until then, you can send from your Trayce Business workspace.

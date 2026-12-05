@@ -1,32 +1,48 @@
 ---
 title: "Connect"
 icon: "user-check"
-description: "Recevoir une identité déjà vérifiée, avec l'accord de la personne."
+description: "Établir une relation avec une personne, acceptée depuis son application."
 ---
 
-Vos clients ont peut-être déjà vérifié leur identité dans Trayce. Avec Connect, ils vous la partagent en un geste, sans refaire de vérification.
+Connect est le point de départ : avant d'envoyer un document à une personne ou de lui demander des pièces, vous l'invitez à se connecter à votre organisation. Elle voit qui l'invite et pourquoi, puis accepte ou refuse depuis son application Trayce.
 
 ## Comment ça marche
 
-1. Vous demandez une identité, en tout ou en partie : identité complète, majeur ou non, nationalité.
-2. La personne voit dans son application qui demande, quoi et pourquoi.
+1. Vous invitez la personne par son numéro de téléphone ou son adresse e-mail, en précisant la relation (salarié, élève, client…) et la raison.
+2. Elle reçoit l'invitation dans son application, ou un lien si elle n'a pas encore Trayce.
 3. Elle accepte ou refuse.
-4. Si elle accepte, vous recevez seulement ce qu'elle a accepté de partager.
+4. Si elle accepte, la connexion est établie : vous pouvez lui envoyer des documents avec [Send](/fr/concepts/send) et lui demander des pièces avec [Collect](/fr/concepts/collect).
+
+## Deux modes de connexion
+
+Vous choisissez le mode à chaque invitation.
+
+| Mode | Ce qui est vérifié | Pour quoi |
+|---|---|---|
+| **Connexion standard** | La personne accepte l'invitation reçue sur son téléphone ou son adresse e-mail. | Les échanges courants. |
+| **Connexion renforcée** | En plus, Trayce vérifie que son identité vérifiée correspond au nom, aux prénoms et à la date de naissance que vous attendez. | Quand l'identité compte : contrat de travail, paie, assurance. |
+
+En connexion renforcée :
+- si la personne n'a pas encore d'identité vérifiée, elle est invitée à l'activer avant d'accepter ;
+- si son identité ne correspond pas, l'invitation n'aboutit pas ;
+- si son identité vérifiée expire, les échanges sont suspendus jusqu'à son renouvellement.
+
+Une connexion standard devient renforcée si la personne accepte ensuite une invitation renforcée de votre organisation.
 
 ## Ce qui est garanti
 
-- **Rien sans accord** : chaque partage est demandé et accepté.
-- **Le minimum** : pour un contrôle d'âge, vous recevez « majeur : oui », jamais la date de naissance.
-- **Un identifiant propre à vous** : la personne a un identifiant différent pour chaque organisation, qui ne permet pas de la suivre ailleurs.
+- **Rien sans accord** : chaque connexion est acceptée par la personne.
+- **Aucune donnée d'identité en clair** : en connexion renforcée, Trayce ne garde que des empreintes de l'identité attendue, et vous ne recevez que la confirmation qu'elle correspond.
+- **Un identifiant propre à vous** : la connexion a un identifiant propre à votre organisation, qui ne permet pas de suivre la personne ailleurs.
 
-## Exemple : une ouverture de compte
+## Exemple : l'embauche d'un salarié
 
-Khady Sarr ouvre un compte chez Banque Horizon depuis le site de la banque.
+Teranga Services embauche Khady Sarr et veut lui envoyer ses bulletins de salaire.
 
-1. Elle saisit son numéro. La banque appelle [Demander une identité](/fr/api-reference/connect/create) avec `claims: ["identity"]` et la raison « Ouverture de votre compte ».
-2. Khady reçoit dans son application : « Banque Horizon souhaite vérifier votre identité », avec ce qui sera partagé.
-3. Elle accepte. La banque reçoit son identité, déjà vérifiée par Trayce, et ouvre le compte sans lui redemander de photo de sa pièce ni de selfie.
+1. Le service RH appelle [Inviter une personne](/fr/api-reference/connect/create) en connexion renforcée, avec le numéro de Khady, son nom, ses prénoms, sa date de naissance et la raison « Envoi de vos bulletins de salaire ».
+2. Khady reçoit l'invitation dans son application. Son identité vérifiée correspond : elle accepte.
+3. Teranga Services reçoit l'événement `connect.accepted`. Chaque mois, ses bulletins arrivent dans son application, déjà classés.
 
 ## Dans l'API
 
-Les routes de Connect sont prévues : [demander une identité](/fr/api-reference/connect/create), [suivre la demande](/fr/api-reference/connect/get).
+Les routes de Connect sont prévues : [inviter une personne](/fr/api-reference/connect/create), [suivre une invitation](/fr/api-reference/connect/get).
