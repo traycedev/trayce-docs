@@ -6,7 +6,7 @@ tag: "Planned"
 
 <Note>Planned: this route is not open yet. It is described to help you prepare your integration and may still change.</Note>
 
-The documents sent by the person, each with its verification: the level reached (N1, N2 or N3) and the details of the checks.
+The documents sent by the person, each with its verification: its level (N0 or N2), the attestation of a certified document, or the analysis result of a document that is not certified.
 
 ```bash
 GET https://api.trayce.africa/v1/collect/{id}/documents
@@ -32,12 +32,12 @@ ID of the request.
       "verification": {
         "id": "vrf_51c0…",
         "level": "N2",
-        "checks": {
-          "analysis": "passed",
-          "signature": "verified",
-          "source": "not_requested"
+        "certification": {
+          "method": "issuer",
+          "by": { "name": "Teranga Services" },
+          "at": "2026-10-31T08:00:00Z"
         },
-        "issuer": { "name": "Teranga Services" }
+        "analysis": null
       }
     },
     {
@@ -46,17 +46,16 @@ ID of the request.
       "received_at": "2026-11-24T18:02:41Z",
       "verification": {
         "id": "vrf_8f2d…",
-        "level": "N1",
-        "checks": {
-          "analysis": "passed",
-          "signature": "not_applicable",
-          "source": "not_requested"
-        },
-        "issuer": null
+        "level": "N0",
+        "certification": null,
+        "analysis": {
+          "result": "passed",
+          "findings": []
+        }
       }
     }
   ]
 }
 ```
 
-Document contents are encrypted for your organisation: the SDK decrypts them on your side. To reach level N3, request [source confirmation](/en/api-reference/verify/confirm) with the `verification.id`.
+Document contents are encrypted for your organisation: the SDK decrypts them on your side. The values are detailed in [Get a verification](/en/api-reference/verify/get).

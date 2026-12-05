@@ -6,7 +6,7 @@ tag: "Planned"
 
 <Note>Planned: this route is not open yet. It is described to help you prepare your integration and may still change.</Note>
 
-The result of a verification, whether it comes from Collect or an imported document.
+The result of a verification, whether it comes from Collect or from an imported document.
 
 ```bash
 GET https://api.trayce.africa/v1/verify/documents/{id}
@@ -17,25 +17,43 @@ Required permission: `verify:read`
 ## Parameters
 
 <ParamField path="id" type="string" required>
-ID of the verification.
+Verification ID.
 </ParamField>
 
-## Response
+## Response: certified document
 
 ```json
 {
   "id": "vrf_51c0…",
   "status": "completed",
-  "level": "N3",
-  "checks": {
-    "analysis": "passed",
-    "signature": "verified",
-    "source": "confirmed"
+  "level": "N2",
+  "certification": {
+    "method": "source",
+    "by": { "name": "Banque de l'Atlantique" },
+    "at": "2026-11-23T10:02:12Z"
   },
-  "issuer": { "name": "Teranga Services" },
-  "findings": [],
-  "confirmed_at": "2026-11-25T09:40:12Z"
+  "analysis": null
 }
 ```
 
-`checks` values: `analysis` (`passed`, `failed`, `inconclusive`), `signature` (`verified`, `invalid`, `not_applicable`), `source` (`not_requested`, `pending`, `confirmed`, `denied`, `unavailable`).
+## Response: document not certified
+
+```json
+{
+  "id": "vrf_8f2d…",
+  "status": "completed",
+  "level": "N0",
+  "certification": null,
+  "analysis": {
+    "result": "passed",
+    "findings": []
+  }
+}
+```
+
+## Values
+
+- `status`: `processing` or `completed`.
+- `level`: `N0` (not certified) or `N2` (certified). See [levels](/en/concepts/verify).
+- `certification.method`: `issuer` (deposited by its issuer) or `source` (confirmed by Trayce with its source).
+- `analysis.result`: `passed`, `failed` or `inconclusive`. `findings` details what was found. `analysis` is `null` for a certified document.

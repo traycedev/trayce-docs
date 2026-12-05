@@ -8,15 +8,15 @@ Avec Send, votre organisation émet des documents signés : bulletins de salaire
 
 ## Comment ça marche
 
-1. Vous émettez un document vers le numéro de téléphone de la personne.
-2. Il arrive dans son application Trayce, déjà classé, au niveau **N2** : signature vérifiée (voir les [niveaux](/fr/concepts/verify)).
-3. Si elle n'a pas encore Trayce, elle reçoit un lien pour le récupérer, puis l'application.
-4. Vous suivez chaque étape : remis, ouvert, accepté ou refusé.
+1. Vous émettez un document vers une personne connectée à votre organisation (voir [Connect](/fr/concepts/connect)).
+2. Il arrive dans son application Trayce, à votre nom, déjà classé et certifié (**N2**, voir les [niveaux](/fr/concepts/verify)).
+3. Si elle n'a pas encore accepté votre invitation, il lui est remis dès qu'elle accepte.
+4. Vous suivez chaque étape : remis, ouvert, classé.
 
 ## Ce qui est garanti
 
 - **Signé** : la personne, et toute organisation à qui elle le présentera, peut vérifier qu'il vient bien de vous et qu'il n'a pas été modifié.
-- **Chiffré de bout en bout** : Trayce transporte le document sans pouvoir le lire.
+- **Lisible sur ses seuls appareils** : le document est conservé chiffré, seuls les appareils de la personne peuvent l'ouvrir.
 - **Révocable** : vous pouvez retirer un document émis par erreur.
 
 ## Exemple : les bulletins de salaire
@@ -25,10 +25,9 @@ Teranga Services émet chaque mois les bulletins de ses 120 salariés depuis son
 
 1. À la clôture de la paie, le logiciel appelle [Émettre un document](/fr/api-reference/send/create) pour chaque salarié, avec `doc_type: "payslip"` et le numéro de paie en `external_id`.
 2. Moussa Fall reçoit son bulletin dans son application Trayce, rangé dans **Travail**.
-3. Le mois suivant, il demande un prêt : il partage ses trois derniers bulletins avec sa banque, qui les reçoit au niveau N2, sans rien avoir à vérifier à la main.
+3. Le mois suivant, il demande un prêt : il partage ses trois derniers bulletins avec sa banque, qui les reçoit certifiés (N2), sans rien avoir à vérifier à la main.
 4. Le service RH voit dans son suivi qui a ouvert et accepté son bulletin.
 
 ## Dans l'API
 
-- [Émettre un document](/fr/api-reference/send/create) : disponible pour les pilotes en mode test.
-- Le dépôt du fichier chiffré et l'envoi réel par l'API ouvriront avec le SDK. En attendant, les pilotes émettent depuis leur espace Trayce Business.
+Les routes de Send sont prévues : [émettre un document](/fr/api-reference/send/create), [suivre les envois](/fr/api-reference/send/list). Le dépôt du fichier chiffré et l'envoi réel par l'API ouvriront avec le SDK. En attendant, vous pouvez émettre depuis votre espace Trayce Business.

@@ -1,32 +1,48 @@
 ---
 title: "Connect"
 icon: "user-check"
-description: "Receive an identity already verified, with the person's consent."
+description: "Build a relationship with a person, accepted from their app."
 ---
 
-Your customers may have already verified their identity in Trayce. With Connect, they share it with you in one step, with no new verification.
+Connect is the starting point: before you send a document to a person or request documents from them, you invite them to connect with your organisation. They see who is inviting them and why, then accept or decline from their Trayce app.
 
 ## How it works
 
-1. You request an identity, in full or in part: full identity, over 18 or not, nationality.
-2. The person sees in their app who is asking, for what and why.
+1. You invite the person by phone number or email address, stating the relationship (employee, student, customer…) and the reason.
+2. They receive the invitation in their app, or a link if they do not have Trayce yet.
 3. They accept or decline.
-4. If they accept, you only receive what they agreed to share.
+4. If they accept, the connection is made: you can send them documents with [Send](/en/concepts/send) and request documents with [Collect](/en/concepts/collect).
+
+## Two connection modes
+
+You choose the mode for each invitation.
+
+| Mode | What is checked | For |
+|---|---|---|
+| **Standard connection** | The person accepts the invitation received on their phone or email address. | Everyday exchanges. |
+| **Enhanced connection** | Trayce also checks that their verified identity matches the last name, first names and date of birth you expect. | When identity matters: employment contract, payroll, insurance. |
+
+With an enhanced connection:
+- if the person has no verified identity yet, they are asked to activate it before accepting;
+- if their identity does not match, the invitation does not go through;
+- if their verified identity expires, exchanges are suspended until it is renewed.
+
+A standard connection becomes enhanced if the person later accepts an enhanced invitation from your organisation.
 
 ## What is guaranteed
 
-- **Nothing without consent**: every share is requested and accepted.
-- **The minimum**: for an age check, you receive "over 18: yes", never the date of birth.
-- **An identifier of your own**: the person has a different identifier for each organisation, which cannot be used to track them elsewhere.
+- **Nothing without consent**: every connection is accepted by the person.
+- **No identity data in clear**: with an enhanced connection, Trayce keeps only fingerprints of the expected identity, and you receive only the confirmation that it matches.
+- **An identifier of your own**: the connection has an identifier specific to your organisation, which cannot be used to track the person elsewhere.
 
-## Example: opening an account
+## Example: hiring an employee
 
-Khady Sarr opens an account with Banque Horizon from the bank's website.
+Teranga Services hires Khady Sarr and wants to send her payslips.
 
-1. She enters her phone number. The bank calls [Request an identity](/en/api-reference/connect/create) with `claims: ["identity"]` and the reason "Opening your account".
-2. Khady sees in her app: "Banque Horizon would like to verify your identity", with what will be shared.
-3. She accepts. The bank receives her identity, already verified by Trayce, and opens the account without asking her again for a photo of her ID or a selfie.
+1. HR calls [Invite a person](/en/api-reference/connect/create) with an enhanced connection, Khady's phone number, last name, first names, date of birth and the reason "Sending your payslips".
+2. Khady receives the invitation in her app. Her verified identity matches: she accepts.
+3. Teranga Services receives the `connect.accepted` event. Every month, her payslips arrive in her app, already filed.
 
 ## In the API
 
-Connect routes are planned: [request an identity](/en/api-reference/connect/create), [get the request](/en/api-reference/connect/get).
+Connect routes are planned: [invite a person](/en/api-reference/connect/create), [get an invitation](/en/api-reference/connect/get).

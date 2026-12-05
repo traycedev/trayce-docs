@@ -1,17 +1,21 @@
 ---
-title: "Test mode and trial"
+title: "Test mode and plans"
 icon: "flask-conical"
-description: "Test safely, then go live."
+description: "Test safely, then go live, whatever your plan."
 ---
 
-<Note>Preview: the Trayce API is not open yet and may still change. Organisations in the pilot programme get early access. [Request a demo](https://trayce.africa/en).</Note>
+<Note>Preview: the Trayce API is being prepared. The routes described here are planned and may still change. When it opens, it will be available on every plan, Free included. [Request a demo](https://trayce.africa/en/demo).</Note>
 
 ## Test mode
 
-`trc_test_` keys are free, with no time limit. Calls are validated as in live mode, but no document is sent, no person is contacted and nothing is billed.
+`trc_test_` keys are free and never expire. Calls are validated as if live, but no document is sent, no one is contacted and nothing is billed.
 
 ## Going live
 
-`trc_live_` keys take real effect. They are available once the Trayce team has opened your Trayce Business workspace. During the pilot programme, access is early, with trial credits.
+`trc_live_` keys take real effect. They are available on every plan, Free included.
 
-If your trial ends, live calls are refused with the `trial_expired` error. Your keys and settings stay in place: [contact us](/en/support) to continue.
+- **Free on every plan**: sending documents and standard connections.
+- **Credits**: each document checked for you (received in a collection or submitted to Verify) uses one credit, whether it is analysed or confirmed at source. A document that is already certified costs nothing.
+- **Free plan**: 20 documents checked per month. The Pro plan includes credits, the Enterprise plan volume credits.
+
+When your credits run out, calls that use them are refused with the `credits_exhausted` error. Everything else keeps working. See [pricing](https://trayce.africa/en/pricing).

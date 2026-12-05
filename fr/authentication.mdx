@@ -4,7 +4,7 @@ icon: "key-round"
 description: "Clés API, modes test et live, permissions."
 ---
 
-<Note>Aperçu : l'API Trayce n'est pas encore ouverte et peut encore évoluer. Les organisations du programme pilote y ont accès en avant-première. [Demander une démo](https://trayce.africa).</Note>
+<Note>Aperçu : l'API Trayce est en préparation. Les routes décrites ici sont prévues et peuvent encore évoluer. À son ouverture, elle sera disponible sur tous les plans, y compris Gratuit. [Demander une démo](https://trayce.africa/demo).</Note>
 
 Chaque requête porte une clé API de votre organisation :
 
@@ -17,7 +17,7 @@ Authorization: Bearer trc_live_…
 | Clé | Effet |
 |---|---|
 | `trc_test_…` | Les appels sont validés, rien n'est envoyé à une personne ni facturé. Pour développer et tester. |
-| `trc_live_…` | Les appels agissent réellement. Refusés si votre organisation n'est pas active ou si sa période d'essai est terminée. |
+| `trc_live_…` | Les appels agissent réellement. Refusés si votre organisation n'est pas active, ou si ses crédits sont épuisés pour les appels qui en consomment. |
 
 ## Permissions
 

@@ -1,15 +1,15 @@
 ---
-title: "Get an identity request"
-description: "GET /v1/connect/requests/{id}"
+title: "Get an invitation"
+description: "GET /v1/connect/invitations/{id}"
 tag: "Planned"
 ---
 
 <Note>Planned: this route is not open yet. It is described to help you prepare your integration and may still change.</Note>
 
-The person's answer and, if they accepted, what they shared.
+The person's answer and, if they accepted, the connection made.
 
 ```bash
-GET https://api.trayce.africa/v1/connect/requests/{id}
+GET https://api.trayce.africa/v1/connect/invitations/{id}
 ```
 
 Required permission: `connect:read`
@@ -17,28 +17,38 @@ Required permission: `connect:read`
 ## Parameters
 
 <ParamField path="id" type="string" required>
-ID of the request.
+Invitation ID.
 </ParamField>
 
 ## Response
 
 ```json
 {
-  "id": "con_2be71…",
+  "id": "inv_2be71…",
+  "mode": "enhanced",
   "status": "accepted",
-  "subject": "sub_9QmT4…",
-  "shared": {
-    "identity": {
-      "verified": true,
-      "last_name": "Ba",
-      "first_names": "Aïssatou",
-      "birth_date": "1994-03-12",
-      "document": { "type": "national_id", "country": "SN" }
-    }
+  "external_id": "EMP-0412",
+  "connection": {
+    "id": "cnx_9QmT4…",
+    "mode": "enhanced",
+    "status": "active"
   },
-  "not_shared": [],
   "accepted_at": "2026-11-23T10:04:51Z"
 }
 ```
 
-Statuses: `pending`, `accepted`, `declined`, `expired`. `subject` identifies the person for your organisation only: it cannot be used to track them elsewhere.
+## Invitation statuses
+
+| Status | Meaning |
+|---|---|
+| `pending` | Waiting for an answer. |
+| `verification_required` | Enhanced connection: the person must first activate their verified identity. |
+| `mismatched` | Enhanced connection: their verified identity does not match the expected one. |
+| `accepted` | The person accepted: `connection` is filled in. |
+| `declined` | The person declined. |
+| `expired` | No answer within 30 days. |
+| `cancelled` | You cancelled the invitation. |
+
+## Connection statuses
+
+`active`, `suspended` (enhanced connection whose verified identity expired, waiting for renewal) or `revoked`. `connection.id` identifies the person for your organisation only: it cannot be used to track them elsewhere.

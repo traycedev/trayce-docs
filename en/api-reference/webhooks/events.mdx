@@ -13,8 +13,8 @@ description: "The events you can receive."
 | `send.declined` | The person declined the document. |
 | `collect.submitted` | The person sent the requested documents. |
 | `collect.expired` | The request expired without a reply. |
-| `verify.completed` | A verification finished, or the source answered (Collect document as well as imported document). |
-| `connect.accepted` | The person agreed to share their identity. |
-| `connect.declined` | The person declined. |
+| `verify.completed` | A verification finished: document confirmed at source, or analysis ready. |
+| `connect.accepted` | The person accepted your invitation: the connection is made. |
+| `connect.declined` | The person declined your invitation. |
 
 See [Webhooks](/en/webhooks) for the format and signature verification.

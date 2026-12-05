@@ -1,12 +1,12 @@
 ---
 title: "Émettre un document"
 description: "POST /v1/send"
-tag: "Disponible pour les pilotes"
+tag: "Prévue"
 ---
 
-<Check>Disponible pour les pilotes : vous pouvez appeler cette route avec une clé de votre organisation.</Check>
+<Note>Prévue : cette route n'est pas encore ouverte. Elle est décrite pour vous aider à préparer votre intégration et peut encore évoluer.</Note>
 
-Émettez un document signé vers une personne, à partir de son numéro de téléphone. Le document arrive dans son application Trayce, déjà classé. Si la personne n'a pas encore Trayce, elle reçoit un lien pour le récupérer.
+Émettez un document signé vers une personne connectée à votre organisation (voir [Connect](/fr/concepts/connect)), à partir de son numéro de téléphone. Le document arrive dans son application Trayce, déjà classé et certifié. Si elle n'a pas encore accepté votre invitation, il lui est remis dès qu'elle accepte.
 
 ```bash
 POST https://api.trayce.africa/v1/send
@@ -17,7 +17,7 @@ Permission requise : `send:write`
 ## Paramètres
 
 <ParamField body="recipient_phone" type="string" required>
-Numéro au format international, par exemple `+221771234567`.
+Numéro de la personne connectée ou invitée, au format international, par exemple `+221771234567`.
 </ParamField>
 
 <ParamField body="doc_type" type="string" required>
@@ -66,4 +66,4 @@ curl -X POST https://api.trayce.africa/v1/send \
 }
 ```
 
-Avec une clé de test, l'appel est validé mais aucun document n'est envoyé ni facturé. L'envoi réel par l'API (avec le dépôt du fichier chiffré) ouvrira avec le SDK : en attendant, les pilotes émettent depuis leur espace Trayce Business.
+Avec une clé de test, l'appel est validé mais aucun document n'est envoyé ni facturé. L'envoi réel par l'API (avec le dépôt du fichier chiffré) ouvrira avec le SDK. En attendant, vous pouvez émettre depuis votre espace Trayce Business.

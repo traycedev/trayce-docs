@@ -4,7 +4,7 @@ icon: "triangle-alert"
 description: "Error format and HTTP codes."
 ---
 
-<Note>Preview: the Trayce API is not open yet and may still change. Organisations in the pilot programme get early access. [Request a demo](https://trayce.africa/en).</Note>
+<Note>Preview: the Trayce API is being prepared. The routes described here are planned and may still change. When it opens, it will be available on every plan, Free included. [Request a demo](https://trayce.africa/en/demo).</Note>
 
 An error returns an HTTP code and a JSON body:
 
@@ -21,7 +21,7 @@ An error returns an HTTP code and a JSON body:
 | 401 | `invalid_api_key` | Key missing, malformed or revoked. |
 | 403 | `missing_scope` | The key does not have the required permission. |
 | 403 | `org_inactive` | Your organisation is not active. |
-| 403 | `trial_expired` | Your trial has ended. |
+| 403 | `credits_exhausted` | Your credits have run out. See [Test mode and plans](/en/trial). |
 | 404 | `not_found` | The object does not exist, or does not belong to your organisation. |
 | 409 | `conflict` | Same `external_id` or same `Idempotency-Key` already used. |
 | 429 | `rate_limited` | Too many requests. See [limits](/en/api-reference/rate-limits). |

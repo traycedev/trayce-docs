@@ -1,52 +1,78 @@
 ---
-title: "Request an identity"
-description: "POST /v1/connect/requests"
+title: "Invite a person"
+description: "POST /v1/connect/invitations"
 tag: "Planned"
 ---
 
 <Note>Planned: this route is not open yet. It is described to help you prepare your integration and may still change.</Note>
 
-Ask a person to share their identity, already verified by Trayce, in full or in part. They see who is asking, for what and why, and accept or decline in their app.
+Invite a person to connect with your organisation, with a standard or enhanced connection. They see who is inviting them and why, and accept or decline in their app.
 
 ```bash
-POST https://api.trayce.africa/v1/connect/requests
+POST https://api.trayce.africa/v1/connect/invitations
 ```
 
 Required permission: `connect:write`
 
 ## Parameters
 
-<ParamField body="recipient_phone" type="string" required>
-Phone number in international format.
+<ParamField body="mode" type="string" required>
+`standard` or `enhanced`. See [connection modes](/en/concepts/connect#two-connection-modes).
 </ParamField>
 
-<ParamField body="claims" type="array" required>
-What you are asking for: `identity` (name, date of birth, document), `age_over_18`, `age_over_21`, `nationality`.
+<ParamField body="phone" type="string">
+Phone number in international format. `phone` or `email` is required.
+</ParamField>
+
+<ParamField body="email" type="string">
+The person's email address.
+</ParamField>
+
+<ParamField body="relation_type" type="string" required>
+The relationship: `employee`, `student`, `client`, `member`, `patient` or `other`.
 </ParamField>
 
 <ParamField body="purpose" type="string" required>
-The reason, shown to the person. For example: "Opening your account".
+The reason, shown to the person (200 characters at most). For example: "Sending your payslips".
 </ParamField>
 
-<ParamField body="expires_in_days" type="integer">
-Response deadline, from 1 to 7 days. Defaults to 2.
+<ParamField body="last_name" type="string">
+Expected last name. Required for an enhanced connection.
+</ParamField>
+
+<ParamField body="first_name" type="string">
+Expected first names. Required for an enhanced connection.
+</ParamField>
+
+<ParamField body="birth_date" type="string">
+Expected date of birth, as `YYYY-MM-DD`. Required for an enhanced connection.
+</ParamField>
+
+<ParamField body="birth_place" type="string">
+Expected place of birth, enhanced connection only. If provided, it must match too.
 </ParamField>
 
 <ParamField body="external_id" type="string">
-Your own reference.
+Your own reference, for example an employee number.
 </ParamField>
+
+The expected identity is never kept in clear: Trayce keeps only fingerprints of it, to compare with the person's verified identity.
 
 ## Example request
 
 ```bash
-curl -X POST https://api.trayce.africa/v1/connect/requests \
+curl -X POST https://api.trayce.africa/v1/connect/invitations \
   -H "Authorization: Bearer trc_test_…" \
   -H "Content-Type: application/json" \
   -d '{
-  "recipient_phone": "+221771234567",
-  "claims": ["identity"],
-  "purpose": "Ouverture de votre compte",
-  "external_id": "CLIENT-88412"
+  "mode": "enhanced",
+  "phone": "+221771234567",
+  "relation_type": "employee",
+  "purpose": "Sending your payslips",
+  "last_name": "Sarr",
+  "first_name": "Khady",
+  "birth_date": "1994-03-12",
+  "external_id": "EMP-0412"
 }'
 ```
 
@@ -54,9 +80,12 @@ curl -X POST https://api.trayce.africa/v1/connect/requests \
 
 ```json
 {
-  "id": "con_2be71…",
+  "id": "inv_2be71…",
+  "mode": "enhanced",
   "status": "pending",
-  "expires_at": "2026-11-25T10:00:00Z",
-  "created_at": "2026-11-23T10:00:00Z"
+  "link": "https://get.trayce.africa/i/…",
+  "expires_at": "2026-12-23T10:00:00Z"
 }
 ```
+
+The invitation is valid for 30 days. `link` lets the person reply if they do not have Trayce yet: it is returned only here, once.

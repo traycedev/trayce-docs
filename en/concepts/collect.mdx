@@ -1,34 +1,35 @@
 ---
 title: "Collect"
 icon: "inbox"
-description: "Request documents, already verified when they arrive."
+description: "Request documents, which arrive with their verification."
 ---
 
-With Collect, you request documents from a person: ID document, payslips, proof of address.
+With Collect, you request documents from a person connected to your organisation (see [Connect](/en/concepts/connect)): ID document, payslips, proof of address.
 
 ## How it works
 
 1. You create a request: the documents you need, a message, a deadline.
-2. The person replies from their Trayce app, or through a link if they do not have Trayce yet.
-3. The documents arrive in your workspace, **each with its verification**.
+2. The person picks their documents from their vault, or scans or imports a new one, from their Trayce app.
+3. They agree that Trayce analyses these documents for you. Without this consent, nothing is sent.
+4. The documents arrive in your workspace, **each with its verification**. You can see at any time what has been received and what is missing.
 
 ## Verify is included
 
-Every document received is verified automatically, with no extra call:
-- it is analysed (**N1**);
-- if it was issued in Trayce, its signature is checked (**N2**);
-- you can request source confirmation (**N3**) for the documents that matter.
+Each document received comes with its level, with no extra call:
+- a certified document (**N2**) comes with its attestation: who certified it, and when;
+- a document that is not certified (**N0**) is analysed for your request, and the result is given to you.
 
-See [verification levels](/en/concepts/verify).
+See [levels and analysis](/en/concepts/verify).
 
 ## What is guaranteed
 
 - The person chooses what they send and sees who to.
-- Documents are encrypted for your organisation: Trayce cannot read them.
+- Documents are encrypted for your organisation.
+- Trayce analyses documents that are not certified for as long as it takes to produce the result, then deletes them. The result is given only to your organisation.
 
 ## Example: a rental application
 
-A property agency asks Aïssatou Ba, who is applying for a rental, for the documents of her application.
+A property agency, connected to Aïssatou Ba, who is applying for a rental, asks her for the documents of her application.
 
 1. The agency creates the request with [Request documents](/en/api-reference/collect/create):
 
@@ -46,9 +47,9 @@ A property agency asks Aïssatou Ba, who is applying for a rental, for the docum
 ```
 
 2. Aïssatou replies from her app in a few taps: her documents are already there.
-3. The agency receives the `collect.submitted` event, then reads the [received documents](/en/api-reference/collect/documents): payslips issued by the employer in Trayce arrive at level **N2**, the proof of address at level **N1**.
-4. For the payslips, the agency requests [source confirmation](/en/api-reference/verify/confirm): the employer confirms, and they move to level **N3**.
+3. The agency receives the `collect.submitted` event, then reads the [received documents](/en/api-reference/collect/documents): payslips deposited by the employer arrive certified (**N2**), the proof of address comes with its analysis result (**N0**).
+4. The agency decides on the complete application.
 
 ## In the API
 
-[Get a request](/en/api-reference/collect/get) is available to pilots. Creating a request and reading documents are planned: pilots can already follow this flow from their Trayce Business workspace.
+Collect routes are planned: [request documents](/en/api-reference/collect/create), [get a request](/en/api-reference/collect/get), [read received documents](/en/api-reference/collect/documents).

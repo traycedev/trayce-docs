@@ -6,7 +6,7 @@ tag: "Planned"
 
 <Note>Planned: this route is not open yet. It is described to help you prepare your integration and may still change.</Note>
 
-Verify a document received outside Trayce (by email, at a desk…). Trayce analyses it (N1). If the document was issued in Trayce, its signature is also checked (N2).
+Verify a document received outside Trayce (by email, at a counter…). Trayce confirms it with its source when possible (N2). Otherwise, it analyses it and gives you the result.
 
 ```bash
 POST https://api.trayce.africa/v1/verify/documents
@@ -17,11 +17,11 @@ Required permission: `verify:write`
 ## Parameters
 
 <ParamField body="file" type="file" required>
-The document, as PDF, JPEG or PNG (10 MB maximum). Sent as `multipart/form-data`.
+The document, as PDF, JPEG or PNG (10 MB at most). Sent as `multipart/form-data`.
 </ParamField>
 
 <ParamField body="doc_type" type="string">
-Expected type, to guide the analysis.
+Expected type, to guide the verification.
 </ParamField>
 
 <ParamField body="external_id" type="string">
@@ -33,16 +33,11 @@ Your own reference.
 ```json
 {
   "id": "vrf_3a9e…",
-  "status": "completed",
-  "level": "N1",
-  "checks": {
-    "analysis": "passed",
-    "signature": "not_applicable",
-    "source": "not_requested"
-  },
-  "findings": [],
+  "status": "processing",
   "created_at": "2026-11-23T10:00:00Z"
 }
 ```
 
-Here, and only here, Trayce reads the document: this is needed to analyse it. Documents received through Collect stay end-to-end encrypted.
+Confirmation at source can take time. The result arrives with the `verify.completed` event, or with [Get a verification](/en/api-reference/verify/get).
+
+Trayce reads the document for as long as it takes to produce the result, then deletes it. The result is given only to your organisation.

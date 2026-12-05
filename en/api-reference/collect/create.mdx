@@ -6,7 +6,7 @@ tag: "Planned"
 
 <Note>Planned: this route is not open yet. It is described to help you prepare your integration and may still change.</Note>
 
-Request documents from a person. They reply from their Trayce app, or through the link if they do not have Trayce yet. Every document received is verified automatically: there is nothing more to call.
+Request documents from a person connected to your organisation (see [Connect](/en/concepts/connect)). They reply from their Trayce app and agree that Trayce analyses their documents for you. Each document received comes with its verification: there is nothing more to call.
 
 ```bash
 POST https://api.trayce.africa/v1/collect
@@ -17,7 +17,7 @@ Required permission: `collect:write`
 ## Parameters
 
 <ParamField body="recipient_phone" type="string">
-Phone number in international format. `recipient_phone` or `recipient_email` is required.
+Phone number of the connected person, in international format. `recipient_phone` or `recipient_email` is required.
 </ParamField>
 
 <ParamField body="recipient_email" type="string">
@@ -71,4 +71,4 @@ curl -X POST https://api.trayce.africa/v1/collect \
 }
 ```
 
-The person receives the request in their app, or through the `url` link, which you can also send them yourself.
+The person receives the request in their app. The `url` link takes them straight to it: you can also send it to them yourself.
