@@ -42,10 +42,10 @@
               {
                 "group": "Concepts",
                 "pages": [
+                  "fr/concepts/connect",
                   "fr/concepts/send",
                   "fr/concepts/collect",
                   "fr/concepts/verify",
-                  "fr/concepts/connect",
                   "fr/concepts/scan"
                 ]
               },
@@ -78,6 +78,13 @@
                 ]
               },
               {
+                "group": "Connect",
+                "pages": [
+                  "fr/api-reference/connect/create",
+                  "fr/api-reference/connect/get"
+                ]
+              },
+              {
                 "group": "Send",
                 "pages": [
                   "fr/api-reference/send/upload",
@@ -102,13 +109,6 @@
                 "pages": [
                   "fr/api-reference/verify/create",
                   "fr/api-reference/verify/get"
-                ]
-              },
-              {
-                "group": "Connect",
-                "pages": [
-                  "fr/api-reference/connect/create",
-                  "fr/api-reference/connect/get"
                 ]
               },
               {
@@ -148,10 +148,10 @@
               {
                 "group": "Concepts",
                 "pages": [
+                  "en/concepts/connect",
                   "en/concepts/send",
                   "en/concepts/collect",
                   "en/concepts/verify",
-                  "en/concepts/connect",
                   "en/concepts/scan"
                 ]
               },
@@ -184,6 +184,13 @@
                 ]
               },
               {
+                "group": "Connect",
+                "pages": [
+                  "en/api-reference/connect/create",
+                  "en/api-reference/connect/get"
+                ]
+              },
+              {
                 "group": "Send",
                 "pages": [
                   "en/api-reference/send/upload",
@@ -208,13 +215,6 @@
                 "pages": [
                   "en/api-reference/verify/create",
                   "en/api-reference/verify/get"
-                ]
-              },
-              {
-                "group": "Connect",
-                "pages": [
-                  "en/api-reference/connect/create",
-                  "en/api-reference/connect/get"
                 ]
               },
               {
