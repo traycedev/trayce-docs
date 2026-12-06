@@ -18,4 +18,4 @@ description: "Test safely, then go live, whatever your plan."
 - **Credits**: each document checked for you (received in a collection or submitted to Verify) uses one credit, whether it is analysed or confirmed at source. A document that is already certified costs nothing.
 - **Free plan**: 5 documents checked per month, once live. Trial credits are also assigned when your space is opened. The Pro plan includes credits, the Enterprise plan volume credits.
 
-When your credits run out, calls that use them are refused with the `credits_exhausted` error. Everything else keeps working. See [pricing](https://trayce.africa/en/pricing).
+When your credits run out, nothing is refused: each new check is accepted and waits for credits, with the `awaiting_credits` status. You are notified by email and in your space. As soon as credits are added, waiting checks resume on their own, in order of arrival, and the `verify.completed` event tells you about each result. Sends and connections keep working. See [pricing](https://trayce.africa/en/pricing).

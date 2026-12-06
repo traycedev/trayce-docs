@@ -9,6 +9,7 @@ description: "Changes to the documentation and the API."
 - Connect becomes the starting point of every relationship: you invite a person, with a standard or enhanced connection. New planned routes `/v1/connect/invitations`.
 - Two verification levels: not certified (N0) and certified (N2). A document that is not certified is analysed for each request, and the result goes to the organisation that made it. Level N3 and the "Confirm at source" route are removed: Trayce confirms at source automatically when possible.
 - The API will be available on every plan, Free included. All routes are planned for now.
+- Credits run out: checks are no longer refused, they wait with the `awaiting_credits` status and resume as soon as credits are added. The `credits_exhausted` error is removed. Free plan: 5 checked documents per month once live.
 
 ## November 2026
 

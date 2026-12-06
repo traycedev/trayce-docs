@@ -18,4 +18,4 @@ Les clés `trc_live_` agissent réellement. Elles sont disponibles sur tous les 
 - **Crédits** : chaque document contrôlé pour vous (reçu dans une collecte ou soumis à Verify) consomme un crédit, qu'il soit analysé ou confirmé à la source. Un document déjà certifié ne coûte rien.
 - **Plan Gratuit** : 5 documents contrôlés par mois, une fois en réel. À l'ouverture de votre espace, des crédits d'essai vous sont aussi attribués. Le plan Pro inclut des crédits, le plan Entreprise des crédits au volume.
 
-Quand vos crédits sont épuisés, les appels qui en consomment sont refusés avec l'erreur `credits_exhausted`. Le reste continue de fonctionner. Voir les [tarifs](https://trayce.africa/tarifs).
+Quand vos crédits sont épuisés, rien n'est refusé : chaque nouveau contrôle est accepté et attend des crédits, avec le statut `awaiting_credits`. Vous êtes prévenu par e-mail et dans votre espace. Dès que des crédits sont ajoutés, les contrôles en attente reprennent d'eux-mêmes, dans l'ordre d'arrivée, et l'événement `verify.completed` vous signale chaque résultat. Les envois et les connexions continuent de fonctionner. Voir les [tarifs](https://trayce.africa/tarifs).
