@@ -53,7 +53,7 @@ Identifiant de la vérification.
 
 ## Valeurs
 
-- `status` : `processing` ou `completed`.
+- `status` : `processing`, `completed`, ou `awaiting_credits` (contrôle accepté, en attente de crédits ; il reprend dès que des crédits sont ajoutés).
 - `level` : `N0` (non certifié) ou `N2` (certifié). Voir les [niveaux](/fr/concepts/verify).
 - `certification.method` : `issuer` (déposé par son émetteur) ou `source` (confirmé par Trayce auprès de sa source).
 - `analysis.result` : `passed`, `failed` ou `inconclusive`. `findings` détaille ce qui a été relevé. `analysis` vaut `null` pour un document certifié.

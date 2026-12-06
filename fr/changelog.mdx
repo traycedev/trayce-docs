@@ -9,6 +9,7 @@ description: "Les évolutions de la documentation et de l'API."
 - Connect devient le point de départ de chaque relation : vous invitez une personne, en connexion standard ou renforcée. Nouvelles routes prévues `/v1/connect/invitations`.
 - Deux niveaux de vérification : non certifié (N0) et certifié (N2). L'analyse d'un document non certifié est faite à chaque demande et remise à l'organisation qui l'a faite. Le niveau N3 et la route « Confirmer à la source » sont retirés : Trayce confirme à la source automatiquement quand c'est possible.
 - L'API sera disponible sur tous les plans, y compris Gratuit. Toutes les routes sont pour l'instant prévues.
+- Crédits épuisés : les contrôles ne sont plus refusés, ils attendent avec le statut `awaiting_credits` et reprennent dès que des crédits sont ajoutés. L'erreur `credits_exhausted` est retirée. Plan Gratuit : 5 documents contrôlés par mois en réel.
 
 ## Novembre 2026
 
